@@ -1,5 +1,6 @@
-import generalWords from "../data/words.json";
+import generalWords from "../data/new_general_words.json";
 import maharashtraWords from "../data/maharashtra_words.json";
+
 
 const libraries = {
   general: generalWords,
