@@ -11,6 +11,7 @@ import {
   Lightbulb,
   BookOpen,
   ChevronRight,
+  Star,
 } from "lucide-react";
 
 function HowToPlay() {
@@ -92,7 +93,7 @@ function HowToPlay() {
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => navigate("/")}
-              className="glass-btn-ghost glass-btn-sm p-2"
+              className="btn btn-ghost btn-sm p-2"
             >
               <ArrowLeft size={20} />
             </motion.button>
@@ -130,7 +131,7 @@ function HowToPlay() {
                 key={step.number}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="glass-card p-5 group"
+                className="card card-md group"
               >
                 <div className="flex items-start gap-4">
                   <div className="flex-shrink-0 relative">
@@ -182,7 +183,7 @@ function HowToPlay() {
                   key={index}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  className="glass-card p-4 flex items-start gap-3"
+                  className="card card-md flex items-start gap-3"
                 >
                   <div className="w-6 h-6 shrink-0 mt-0.5 rounded-full bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center">
                     <Star size={12} className="text-white" />
@@ -216,7 +217,7 @@ function HowToPlay() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.08 }}
-                  className="glass-card p-4 text-center relative overflow-hidden"
+                  className="card card-md text-center relative overflow-hidden"
                   style={{ background: `linear-gradient(135deg, ${role.color}15 0%, transparent 100%)`, borderColor: `${role.color.replace('from-', '').replace('to-', '')}30` }}
                 >
                   <div className="w-10 h-10 mx-auto mb-3 rounded-xl flex items-center justify-center"

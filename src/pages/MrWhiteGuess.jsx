@@ -92,7 +92,7 @@ function MrWhiteGuess() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.35, duration: 0.4 }}
-            className="glass-card-strong p-6 mt-8 relative overflow-hidden"
+            className="card card-strong card-lg mt-8 relative overflow-hidden"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-pink-500/10" />
             <div className="relative z-10">
@@ -142,7 +142,7 @@ function MrWhiteGuess() {
                     autoComplete="off"
                     autoCorrect="off"
                     spellCheck={false}
-                    className="glass-input text-center text-lg py-4"
+                    className="input input-lg text-center"
                   />
                 </motion.div>
 
@@ -151,7 +151,7 @@ function MrWhiteGuess() {
                   whileHover={{ y: -2 }}
                   type="submit"
                   disabled={!guess.trim()}
-                  className="glass-btn glass-btn-primary glass-btn-full glass-btn-lg"
+                  className="btn btn-primary btn-full btn-lg"
                 >
                   <Target size={20} />
                   Submit Guess

@@ -14,7 +14,6 @@ import {
   MapPin,
   Shuffle,
   CheckCircle,
-  ChevronRight,
 } from "lucide-react";
 
 import useGameStore from "../store/gameStore";
@@ -106,39 +105,39 @@ const wordLibraries = [
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="glass-card p-5"
+      className="card card-md"
     >
-      <div className="flex items-center gap-4">
-        <div className={`w-12 h-12 shrink-0 rounded-xl flex items-center justify-center`} style={{ background: `${color}15` }}>
-          <Icon className={color} />
+      <div className="flex items-center gap-3">
+        <div className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center`} style={{ background: `${color}15` }}>
+          <Icon className={color} size={20} />
         </div>
 
-        <div className="flex-1">
-          <h3 className="font-bold text-lg" style={{ color }}>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-bold text-base" style={{ color }}>
             {label}
           </h3>
 
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-gray-400 mt-0.5">
             {description}
           </p>
         </div>
 
       </div>
 
-      <div className="flex items-center justify-between mt-5">
+      <div className="flex items-center justify-between mt-3">
 
         <motion.button
           whileTap={{ scale: 0.9 }}
           onClick={onDecrease}
           disabled={!canDecrease}
-          className="glass-btn-ghost glass-btn-sm p-2 disabled:opacity-30 disabled:cursor-not-allowed"
+          className="btn btn-ghost btn-sm p-1.5 disabled:opacity-30 disabled:cursor-not-allowed"
         >
-          <Minus size={20} />
+          <Minus size={16} />
         </motion.button>
 
         <motion.span
           key={count}
-          className="text-3xl font-black tabular-nums"
+          className="text-2xl font-black tabular-nums"
           style={{ color }}
         >
           {count}
@@ -148,9 +147,9 @@ const wordLibraries = [
           whileTap={{ scale: 0.9 }}
           onClick={onIncrease}
           disabled={!canIncrease}
-          className="glass-btn-ghost glass-btn-sm p-2 disabled:opacity-30 disabled:cursor-not-allowed"
+          className="btn btn-ghost btn-sm p-1.5 disabled:opacity-30 disabled:cursor-not-allowed"
         >
-          <Plus size={20} />
+          <Plus size={16} />
         </motion.button>
 
       </div>
@@ -169,16 +168,16 @@ const wordLibraries = [
         className="page-content safe-top safe-bottom flex flex-col"
       >
 
-        <div className="content-card w-full flex-1 overflow-y-auto animate-slide-up">
+        <div className="content-card w-full flex-1 overflow-y-auto animate-slide-up flex flex-col" style={{ maxHeight: '100vh' }}>
 
           {/* Back button */}
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={() => navigate("/players")}
-            className="flex items-center gap-2 text-gray-400 hover:text-white mb-6 cursor-pointer glass-btn-ghost glass-btn-sm"
+            className="flex items-center gap-2 text-gray-400 hover:text-white cursor-pointer btn btn-ghost btn-sm mb-4"
           >
-            <ArrowLeft size={20} />
-            <span className="font-medium">Back</span>
+            <ArrowLeft size={18} />
+            <span className="font-medium text-sm">Back</span>
           </motion.button>
 
           {/* Header */}
@@ -186,12 +185,13 @@ const wordLibraries = [
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.4 }}
+            className="mb-4"
           >
             <motion.h1
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2, duration: 0.4 }}
-              className="text-3xl font-black bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent"
+              className="text-2xl font-black bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent"
             >
               Game Configuration
             </motion.h1>
@@ -200,7 +200,7 @@ const wordLibraries = [
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.25, duration: 0.4 }}
-              className="text-gray-400 mt-2"
+              className="text-gray-400 text-sm mt-1"
             >
               Configure the roles before starting the game.
             </motion.p>
@@ -211,19 +211,19 @@ const wordLibraries = [
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3, duration: 0.4 }}
-            className="glass-card p-5 mb-6"
+            className="card card-md mb-4"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
-                  <Users className="text-purple-400" />
+                <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                  <Users className="text-purple-400" size={20} />
                 </div>
-                <span className="font-semibold text-lg">Total Players</span>
+                <span className="font-semibold text-base">Total Players</span>
               </div>
 
               <motion.span
                 key={totalPlayers}
-                className="text-3xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
+                className="text-2xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
               >
                 {totalPlayers}
               </motion.span>
@@ -235,7 +235,7 @@ const wordLibraries = [
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.35, duration: 0.4 }}
-            className="text-lg font-semibold mb-4"
+            className="text-base font-semibold mb-3"
           >
             Configure Roles
           </motion.h2>
@@ -244,7 +244,7 @@ const wordLibraries = [
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.4, staggerChildren: 0.08 }}
-            className="space-y-4 mb-6"
+            className="space-y-3 mb-4"
           >
 
             {/* Civilians */}
@@ -296,7 +296,7 @@ const wordLibraries = [
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="glass-badge glass-badge-danger text-sm w-full text-center py-3 mb-6"
+                className="badge badge-danger text-xs w-full text-center mb-4"
               >
                 Civilians must outnumber Undercover and Mr. White combined. Please adjust the role counts.
               </motion.div>
@@ -308,24 +308,25 @@ const wordLibraries = [
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.4 }}
+            className="mb-4"
           >
-            <h2 className="text-lg font-semibold mb-4">Players</h2>
+            <h2 className="text-base font-semibold mb-3">Players</h2>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               {players.map((player, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.05 }}
-                  className="glass-card p-3"
+                  className="card card-sm"
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 shrink-0 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-sm">
                       {player.charAt(0).toUpperCase()}
                     </div>
 
-                    <span className="truncate font-medium">{player}</span>
+                    <span className="truncate font-medium text-sm">{player}</span>
                   </div>
                 </motion.div>
               ))}
@@ -337,15 +338,15 @@ const wordLibraries = [
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.55, duration: 0.4 }}
-            className="mt-8"
+            className="mb-4"
           >
-            <h2 className="text-lg font-semibold mb-4">Select Word Library</h2>
+            <h2 className="text-base font-semibold mb-3">Select Word Library</h2>
 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ staggerChildren: 0.08 }}
-              className="space-y-3"
+              className="space-y-2"
             >
               {wordLibraries.map((library) => {
                 const Icon = library.icon;
@@ -362,28 +363,28 @@ const wordLibraries = [
                     onClick={() =>
                       setSelectedLibrary(library.id)
                     }
-                    className={`glass-card p-4 flex items-center gap-4 text-left ${isSelected ? 'border-purple-500/50' : ''}`}
+                    className={`card card-md flex items-center gap-3 text-left ${isSelected ? 'border-2' : ''}`} style={{ borderColor: isSelected ? 'var(--accent-primary)' : 'transparent' }}
                   >
 
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                      className="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center"
-                      style={{ background: isSelected ? 'rgba(168, 85, 247, 0.2)' : 'rgba(168, 85, 247, 0.1)' }}
+                      className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center"
+                      style={{ background: isSelected ? 'var(--accent-primary-light)' : 'rgba(168, 85, 247, 0.1)' }}
                     >
 
                       <Icon
-                        size={24}
+                        size={20}
                         className="text-purple-400"
                       />
 
                     </motion.div>
 
-                    <div className="flex-1">
-                      <h3 className="font-bold text-lg">{library.name}</h3>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-bold text-base">{library.name}</h3>
 
-                      <p className="text-xs text-gray-400 mt-1">
+                      <p className="text-xs text-gray-400 mt-0.5">
                         {library.description}
                       </p>
 
@@ -396,9 +397,9 @@ const wordLibraries = [
                           animate={{ scale: 1, rotate: 0 }}
                           exit={{ scale: 0, rotate: 90 }}
                           transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                          className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center"
+                          className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0"
                         >
-                          <CheckCircle size={18} className="text-white" />
+                          <CheckCircle size={14} className="text-white" />
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -413,7 +414,7 @@ const wordLibraries = [
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.4 }}
-            className="text-center text-gray-500 text-sm mt-6"
+            className="text-center text-gray-500 text-xs mb-4"
           >
             Roles and secret words will be assigned randomly.
           </motion.p>
@@ -424,10 +425,10 @@ const wordLibraries = [
             whileHover={{ y: -2 }}
             onClick={handleStartGame}
             disabled={!isValid}
-            className="glass-btn glass-btn-primary glass-btn-full glass-btn-lg mt-8"
+            className="btn btn-primary btn-full btn-lg mt-auto"
           >
-            <Play size={22} />
-            Start Game
+            <Play size={20} />
+            <span className="font-bold text-base">Start Game</span>
           </motion.button>
 
         </div>

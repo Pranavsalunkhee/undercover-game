@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Ghost,
   Smartphone,
-  User,
 } from "lucide-react";
 
 import useGameStore from "../store/gameStore";
@@ -120,11 +119,11 @@ function WordReveal() {
               Player {currentPlayerIndex + 1} of {assignedPlayers.length}
             </p>
 
-            <div className="w-full h-2 bg-[#1a1a2e] rounded-full mt-4 overflow-hidden">
+            <div className="w-full progress mt-4">
               <motion.div
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
-                className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 rounded-full"
+                className="progress-fill"
               />
             </div>
 
@@ -149,7 +148,7 @@ function WordReveal() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -20, scale: 0.95 }}
                 transition={{ duration: 0.4 }}
-                className="glass-card p-8 text-center"
+                className="card card-lg text-center"
               >
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
@@ -175,7 +174,7 @@ function WordReveal() {
                   whileTap={{ scale: 0.97 }}
                   whileHover={{ y: -2 }}
                   onClick={() => setStage("hidden")}
-                  className="glass-btn glass-btn-primary glass-btn-full glass-btn-lg"
+                  className="btn btn-primary btn-full btn-lg"
                 >
                   I am {currentPlayer.name}
                   <ArrowRight size={20} />
@@ -193,7 +192,7 @@ function WordReveal() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4 }}
-                className="glass-card p-8 text-center"
+                className="card card-lg text-center"
               >
                 <motion.div
                   animate={{ rotate: [0, 5, -5, 0] }}
@@ -217,7 +216,7 @@ function WordReveal() {
                   whileTap={{ scale: 0.97 }}
                   whileHover={{ y: -2 }}
                   onClick={revealWord}
-                  className="glass-btn glass-btn-primary glass-btn-full glass-btn-lg mb-4"
+                  className="btn btn-primary btn-full btn-lg mb-4"
                 >
                   <Eye size={20} />
                   Reveal Word
@@ -228,7 +227,7 @@ function WordReveal() {
                     whileTap={{ scale: 0.97 }}
                     whileHover={{ y: -2 }}
                     onClick={handleNextPlayer}
-                    className="glass-btn glass-btn-ghost glass-btn-full glass-btn-lg"
+                    className="btn btn-secondary btn-full btn-lg"
                   >
                     {currentPlayerIndex === assignedPlayers.length - 1
                       ? "Start Discussion"
@@ -249,7 +248,7 @@ function WordReveal() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.4 }}
-                className="glass-card-strong p-8 text-center relative overflow-hidden"
+                className="card card-strong card-xl text-center relative overflow-hidden"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-pink-500/10" />
                 <div className="relative z-10">
@@ -300,7 +299,7 @@ function WordReveal() {
                     whileTap={{ scale: 0.97 }}
                     whileHover={{ y: -2 }}
                     onClick={() => setStage("hidden")}
-                    className="glass-btn glass-btn-primary glass-btn-full glass-btn-lg"
+                    className="btn btn-primary btn-full btn-lg"
                   >
                     <EyeOff size={20} />
                     Hide Word

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Navigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -10,9 +10,15 @@ import {
   ArrowRight,
   RotateCcw,
   Target,
+  CheckCircle,
 } from "lucide-react";
 
 import useGameStore from "../store/gameStore";
+import MidGamePlayerManager from "../components/MidGamePlayerManager";
+
+// Import sounds
+import cheerSound from "../Sounds/cheer.mp3";
+import awwSound from "../Sounds/Aww.mp3";
 
 const roleNames = {
   civilian: "Civilian",
@@ -55,6 +61,19 @@ function Elimination() {
 
   const [showConfirm, setShowConfirm] =
     useState(false);
+
+  // Play sound when elimination result is shown
+  useEffect(() => {
+    if (gameStatus === "eliminationResult" && lastEliminated) {
+      const audio = new Audio(
+        lastEliminated.role === "undercover" ? cheerSound : awwSound
+      );
+      audio.volume = 0.5;
+      audio.play().catch(() => {
+        // Ignore autoplay errors
+      });
+    }
+  }, [gameStatus, lastEliminated]);
 
   if (gameStatus === "mrWhiteGuess") {
     return <Navigate to="/guess" replace />;
@@ -149,7 +168,7 @@ function Elimination() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="glass-card-strong p-8 mt-8 relative overflow-hidden"
+              className="card card-strong card-xl mt-8 relative overflow-hidden"
             >
               <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${roleGradients[lastEliminated.role]})` }} opacity="0.1" />
               <div className="relative z-10">
@@ -182,7 +201,7 @@ function Elimination() {
               whileTap={{ scale: 0.97 }}
               whileHover={{ y: -2 }}
               onClick={continueAfterElimination}
-              className="glass-btn glass-btn-primary glass-btn-full glass-btn-lg mt-8"
+              className="btn btn-primary btn-full btn-lg mt-8"
             >
               {winner ? "View Results" : "Next Round"}
               <ArrowRight size={22} />
@@ -277,7 +296,7 @@ function Elimination() {
                   ? "opacity-40 bg-[#1d1d30] border-transparent cursor-not-allowed"
                   : selectedPlayer?.id === player.id
                   ? "bg-red-500/10 border-red-500/50 shadow-lg shadow-red-500/10"
-                  : "glass-card"
+                  : "card"
                 }`}
               >
 
@@ -374,7 +393,7 @@ function Elimination() {
             whileHover={{ y: -2 }}
             disabled={!selectedPlayer}
             onClick={() => setShowConfirm(true)}
-            className="glass-btn glass-btn-danger glass-btn-full glass-btn-lg mb-4"
+            className="btn btn-danger btn-full btn-lg mb-4"
           >
             <UserX size={20} />
             Eliminate {selectedPlayer?.name || "Player"}
@@ -385,11 +404,14 @@ function Elimination() {
             whileTap={{ scale: 0.97 }}
             whileHover={{ y: -2 }}
             onClick={discussAgain}
-            className="glass-btn glass-btn-ghost glass-btn-full glass-btn-lg"
+            className="btn btn-secondary btn-full btn-lg mb-4"
           >
             <RotateCcw size={18} />
             Tie? Discuss Again
           </motion.button>
+
+          {/* Manage Players Mid-Game */}
+          <MidGamePlayerManager />
 
         </div>
 
@@ -400,7 +422,7 @@ function Elimination() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-6 z-50"
+              className="modal-overlay"
             >
 
               <motion.div
@@ -410,7 +432,7 @@ function Elimination() {
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
                 role="dialog"
                 aria-modal="true"
-                className="glass-modal w-full max-w-sm"
+                className="modal w-full max-w-sm"
               >
 
                 <div className="p-6 text-center">
@@ -437,7 +459,7 @@ function Elimination() {
                   <motion.button
                     whileTap={{ scale: 0.97 }}
                     onClick={handleEliminate}
-                    className="glass-btn glass-btn-danger glass-btn-full glass-btn-lg"
+                    className="btn btn-danger btn-full btn-lg"
                   >
                     Confirm Elimination
                   </motion.button>
@@ -445,7 +467,7 @@ function Elimination() {
                   <motion.button
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setShowConfirm(false)}
-                    className="glass-btn glass-btn-ghost glass-btn-full glass-btn-lg"
+                    className="btn btn-secondary btn-full btn-lg"
                   >
                     Cancel
                   </motion.button>

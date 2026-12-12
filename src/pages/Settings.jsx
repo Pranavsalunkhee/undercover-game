@@ -71,7 +71,7 @@ function Settings() {
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={() => navigate("/")}
-              className="glass-btn-ghost glass-btn-sm p-2"
+              className="btn btn-ghost btn-sm p-2"
             >
               <ArrowLeft size={20} />
             </motion.button>
@@ -102,7 +102,7 @@ function Settings() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.4 }}
-            className="glass-card p-5 mb-8"
+            className="card card-md mb-8"
           >
             <h2 className="font-bold text-lg mb-4 flex items-center gap-2">
               <Info className="text-purple-400" />
@@ -148,7 +148,7 @@ function Settings() {
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="glass-card p-4 flex items-center justify-between"
+                className="card card-md flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
@@ -177,7 +177,7 @@ function Settings() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.05 }}
-                className="glass-card p-4 flex items-center justify-between"
+                className="card card-md flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
@@ -206,7 +206,7 @@ function Settings() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 }}
-                className="glass-card p-4 flex items-center justify-between"
+                className="card card-md flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
@@ -235,7 +235,7 @@ function Settings() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.15 }}
-                className="glass-card p-4"
+                className="card card-md"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
@@ -251,7 +251,7 @@ function Settings() {
                     <button
                       key={t}
                       onClick={() => setTheme(t)}
-                      className={`glass-card p-3 text-center transition-all ${theme === t ? 'border-purple-500/50 bg-purple-500/10' : ''}`}
+                      className={`card card-sm text-center transition-all ${theme === t ? 'border-2' : ''}`} style={{ borderColor: theme === t ? 'var(--accent-primary)' : 'transparent' }}
                     >
                       <span className="capitalize font-medium text-sm">{t}</span>
                     </button>
@@ -277,7 +277,7 @@ function Settings() {
               <motion.button
                 whileTap={{ scale: 0.98 }}
                 onClick={handleResetSession}
-                className="glass-btn glass-btn-ghost glass-btn-full glass-btn-lg flex items-center gap-3 justify-start"
+                className="btn btn-secondary btn-full btn-lg flex items-center gap-3 justify-start"
               >
                 <div className="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center">
                   <RefreshCw size={20} className="text-yellow-400" />
@@ -291,7 +291,7 @@ function Settings() {
               <motion.button
                 whileTap={{ scale: 0.98 }}
                 onClick={handleClearData}
-                className="glass-btn glass-btn-danger glass-btn-full glass-btn-lg flex items-center gap-3 justify-start"
+                className="btn btn-danger btn-full btn-lg flex items-center gap-3 justify-start"
               >
                 <div className="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center">
                   <Trash2 size={20} className="text-red-400" />
@@ -309,7 +309,7 @@ function Settings() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.4 }}
-            className="glass-card p-5"
+            className="card card-md"
           >
             <h2 className="font-bold text-lg mb-4 flex items-center gap-2">
               <Shield className="text-purple-400" />
@@ -351,5 +351,4 @@ function Settings() {
   );
 }
 
-// Need to import useState
 export default Settings;

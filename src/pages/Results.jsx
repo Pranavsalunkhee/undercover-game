@@ -203,7 +203,7 @@ function Results() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.35, duration: 0.4 }}
-            className="glass-card-strong p-5 text-center mb-8 relative overflow-hidden"
+            className="card card-strong p-5 text-center mb-8 relative overflow-hidden"
           >
             <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${winningRole.gradient})` }} opacity="0.1" />
             <div className="relative z-10">
@@ -250,7 +250,7 @@ function Results() {
               <h2 className="text-xl font-bold">Leaderboard</h2>
             </div>
 
-            <span className="text-xs text-gray-400 glass-badge">
+            <span className="text-xs text-gray-400 badge">
               {completedGames} games played
             </span>
 
@@ -300,7 +300,7 @@ function Results() {
                   key={player.id}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  className={`flex items-center gap-3 p-3 rounded-xl border ${isWinner ? 'bg-yellow-500/10 border-yellow-500/30' : rank === 1 ? 'bg-yellow-500/10 border-yellow-500/30' : 'glass-card'}`}
+                  className={`flex items-center gap-3 p-3 rounded-xl border ${isWinner ? 'bg-yellow-500/10 border-yellow-500/30' : rank === 1 ? 'bg-yellow-500/10 border-yellow-500/30' : 'card'}`}
                 >
 
                   {/* Rank */}
@@ -396,7 +396,7 @@ function Results() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.1, duration: 0.4 }}
-                className="glass-card p-4 text-center relative overflow-hidden"
+                className="card card-md text-center relative overflow-hidden"
                 style={{ background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(22, 163, 74, 0.1) 100%)', borderColor: 'rgba(34, 197, 94, 0.3)' }}
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-500/10" />
@@ -415,7 +415,7 @@ function Results() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.15, duration: 0.4 }}
-                className="glass-card p-4 text-center relative overflow-hidden"
+                className="card card-md text-center relative overflow-hidden"
                 style={{ background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.1) 100%)', borderColor: 'rgba(239, 68, 68, 0.3)' }}
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 to-rose-500/10" />
@@ -437,7 +437,7 @@ function Results() {
           <motion.button
             whileTap={{ scale: 0.98 }}
             onClick={() => setShowRoles(!showRoles)}
-            className="glass-btn glass-btn-ghost glass-btn-full glass-btn-lg mb-8"
+            className="btn btn-secondary btn-full btn-lg mb-8"
           >
 
             <span className="font-medium">View All Player Roles</span>
@@ -469,7 +469,7 @@ function Results() {
                       key={player.id}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
-                      className="glass-card p-4"
+                      className="card card-md"
                     >
 
                       <div className="flex items-center gap-3">
@@ -512,7 +512,7 @@ function Results() {
             whileTap={{ scale: 0.97 }}
             whileHover={{ y: -2 }}
             onClick={handleContinue}
-            className="glass-btn glass-btn-primary glass-btn-full glass-btn-lg mb-3"
+            className="btn btn-primary btn-full btn-lg mb-3"
           >
 
             <Play size={22} />
@@ -535,7 +535,7 @@ function Results() {
             whileTap={{ scale: 0.97 }}
             whileHover={{ y: -2 }}
             onClick={() => setShowEndSession(true)}
-            className="glass-btn glass-btn-danger glass-btn-full glass-btn-lg"
+            className="btn btn-danger btn-full btn-lg"
           >
 
             <LogOut size={20} />
@@ -553,7 +553,7 @@ function Results() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-6 z-50"
+              className="modal-overlay"
             >
 
               <motion.div
@@ -561,7 +561,7 @@ function Results() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="glass-modal w-full max-w-sm"
+                className="modal w-full max-w-sm"
               >
 
                 <div className="p-6 text-center">
@@ -588,7 +588,7 @@ function Results() {
                   <motion.button
                     whileTap={{ scale: 0.97 }}
                     onClick={handleEndSession}
-                    className="glass-btn glass-btn-danger glass-btn-full glass-btn-lg"
+                    className="btn btn-danger btn-full btn-lg"
                   >
                     End Session
                   </motion.button>
@@ -596,7 +596,7 @@ function Results() {
                   <motion.button
                     whileTap={{ scale: 0.97 }}
                     onClick={() => setShowEndSession(false)}
-                    className="glass-btn glass-btn-ghost glass-btn-full glass-btn-lg"
+                    className="btn btn-secondary btn-full btn-lg"
                   >
                     Keep Playing
                   </motion.button>
