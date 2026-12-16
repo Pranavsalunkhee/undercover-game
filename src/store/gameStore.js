@@ -172,10 +172,14 @@ const words = selectRandomWords(selectedLibrary);
           words
         );
 
+        // Randomize starting player for word reveal
+        const randomStartIndex = Math.floor(Math.random() * assignedPlayers.length);
+
         set({
           ...initialGameState,
           assignedPlayers,
           words,
+          currentPlayerIndex: randomStartIndex,
           gameNumber: completedGames + 1,
           scoreAwarded: false,
           lastGameScores: [],

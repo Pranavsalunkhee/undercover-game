@@ -18,7 +18,7 @@ import MidGamePlayerManager from "../components/MidGamePlayerManager";
 
 // Import sounds
 import cheerSound from "../Sounds/cheer.mp3";
-import awwSound from "../Sounds/Aww.mp3";
+import awwwSound from "../Sounds/Awww.mp3";
 
 const roleNames = {
   civilian: "Civilian",
@@ -66,7 +66,7 @@ function Elimination() {
   useEffect(() => {
     if (gameStatus === "eliminationResult" && lastEliminated) {
       const audio = new Audio(
-        lastEliminated.role === "undercover" ? cheerSound : awwSound
+        lastEliminated.role === "undercover" ? cheerSound : awwwSound
       );
       audio.volume = 0.5;
       audio.play().catch(() => {
