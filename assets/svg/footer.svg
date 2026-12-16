@@ -1,0 +1,106 @@
+<svg viewBox="0 0 1000 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="footerGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ff41" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00ff41" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#00ff41" stop-opacity="0"/>
+      <animate attributeName="x1" values="0%;100%;0%" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="100%;200%;100%" dur="4s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <radialGradient id="centerPulse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00ff41" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#003311" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      <animate attributeName="r" values="50%;80%;50%" dur="2s" repeatCount="indefinite"/>
+    </radialGradient>
+
+    <filter id="footerGlowFilter" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+      <animate attributeName="stdDeviation" values="3;7;3" dur="2s" repeatCount="indefinite"/>
+    </filter>
+
+    <filter id="textGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Top border line -->
+  <line x1="50" y1="10" x2="950" y2="10" stroke="url(#footerGlow)" stroke-width="1.5" filter="url(#footerGlowFilter)"/>
+
+  <!-- Left bracket -->
+  <path d="M 80 10 L 80 30 L 110 30" stroke="#00ff41" stroke-width="2" fill="none" filter="url(#footerGlowFilter)">
+    <animate attributeName="stroke-dashoffset" values="0;50;0" dur="3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Right bracket -->
+  <path d="M 920 10 L 920 30 L 890 30" stroke="#00ff41" stroke-width="2" fill="none" filter="url(#footerGlowFilter)">
+    <animate attributeName="stroke-dashoffset" values="0;50;0" dur="3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Center Omnitrix pulse -->
+  <circle cx="500" cy="60" r="25" fill="url(#centerPulse)" filter="url(#footerGlowFilter)">
+    <animate attributeName="r" values="25;30;25" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="500" cy="60" r="18" fill="none" stroke="#00ff41" stroke-width="2" filter="url(#footerGlowFilter)">
+    <animate attributeName="r" values="18;22;18" dur="1.2s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="1.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="500" cy="60" r="12" fill="none" stroke="#00ff41" stroke-width="1.5" stroke-opacity="0.5" filter="url(#footerGlowFilter)">
+    <animate attributeName="r" values="12;16;12" dur="1s" repeatCount="indefinite"/>
+  </circle>
+
+  <polygon points="500,48 512,60 500,72 488,60" fill="#00ff41" filter="url(#footerGlowFilter)">
+    <animate attributeName="points" values="500,48 512,60 500,72 488,60; 500,45 515,60 500,75 485,60; 500,48 512,60 500,72 488,60" dur="1.5s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- Hero Time Text -->
+  <text x="500" y="65" text-anchor="middle" font-family="'Orbitron', 'Rajdhani', sans-serif" font-size="24" font-weight="900" fill="url(#footerGlow)" filter="url(#textGlow)" letter-spacing="4">
+    IT&apos;S HERO TIME
+    <animate attributeName="opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- Bottom border line -->
+  <line x1="50" y1="110" x2="950" y2="110" stroke="url(#footerGlow)" stroke-width="1.5" filter="url(#footerGlowFilter)"/>
+
+  <!-- Left bottom bracket -->
+  <path d="M 80 110 L 80 90 L 110 90" stroke="#00ff41" stroke-width="2" fill="none" filter="url(#footerGlowFilter)">
+    <animate attributeName="stroke-dashoffset" values="0;50;0" dur="3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Right bottom bracket -->
+  <path d="M 920 110 L 920 90 L 890 90" stroke="#00ff41" stroke-width="2" fill="none" filter="url(#footerGlowFilter)">
+    <animate attributeName="stroke-dashoffset" values="0;50;0" dur="3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Floating particles -->
+  <g fill="#00ff41">
+    <circle cx="150" cy="60" r="1.5" opacity="0.6">
+      <animate attributeName="cy" values="60;110;60" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="850" cy="60" r="1.5" opacity="0.6">
+      <animate attributeName="cy" values="60;10;60" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="300" cy="30" r="1" opacity="0.5">
+      <animate attributeName="cy" values="30;90;30" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0;0.5" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="700" cy="90" r="1" opacity="0.5">
+      <animate attributeName="cy" values="90;30;90" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;0;0.5" dur="4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

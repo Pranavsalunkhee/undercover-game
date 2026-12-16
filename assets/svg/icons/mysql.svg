@@ -1,0 +1,16 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="iconGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="50" cy="50" r="45" fill="none" stroke="#4479a1" stroke-width="2" filter="url(#iconGlow)"/>
+  <ellipse cx="50" cy="30" rx="30" ry="10" fill="#4479a1" filter="url(#iconGlow)"/>
+  <rect x="20" y="30" width="60" height="40" fill="#4479a1" filter="url(#iconGlow)"/>
+  <ellipse cx="50" cy="70" rx="30" ry="10" fill="none" stroke="#4479a1" stroke-width="3" filter="url(#iconGlow)"/>
+  <text x="50" y="55" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" filter="url(#iconGlow)">SQL</text>
+</svg>

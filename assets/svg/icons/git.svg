@@ -1,0 +1,16 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="iconGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="50" cy="50" r="45" fill="none" stroke="#f05032" stroke-width="2" filter="url(#iconGlow)"/>
+  <circle cx="50" cy="30" r="8" fill="#f05032" filter="url(#iconGlow)"/>
+  <circle cx="30" cy="60" r="8" fill="#f05032" filter="url(#iconGlow)"/>
+  <circle cx="70" cy="60" r="8" fill="#f05032" filter="url(#iconGlow)"/>
+  <path d="M 50 38 L 50 52 M 38 60 L 42 52 M 58 60 L 62 52" fill="none" stroke="#f05032" stroke-width="3" filter="url(#iconGlow)"/>
+</svg>

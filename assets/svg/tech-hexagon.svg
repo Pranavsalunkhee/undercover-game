@@ -1,0 +1,86 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hexGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ff41" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#006611" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="hexGlowFilter" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+      <animate attributeName="stdDeviation" values="2;5;2" dur="2s" repeatCount="indefinite"/>
+    </filter>
+
+    <filter id="iconGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer hexagon -->
+  <polygon points="60,5 115,35 115,85 60,115 5,85 5,35"
+    fill="url(#hexGlow)" stroke="#00ff41" stroke-width="2" filter="url(#hexGlowFilter)">
+    <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-width" values="2;3;2" dur="2s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- Inner hexagon -->
+  <polygon points="60,20 100,45 100,75 60,100 20,75 20,45"
+    fill="none" stroke="#00ff41" stroke-width="1" stroke-opacity="0.4" filter="url(#hexGlowFilter)">
+    <animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="10s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- Core hexagon -->
+  <polygon points="60,35 85,52.5 85,67.5 60,85 35,67.5 35,52.5"
+    fill="#001100" stroke="#00ff41" stroke-width="1.5" filter="url(#hexGlowFilter)">
+    <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="1.5s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- Center diamond -->
+  <polygon points="60,45 70,60 60,75 50,60" fill="#00ff41" filter="url(#iconGlow)">
+    <animate attributeName="points" values="60,45 70,60 60,75 50,60; 60,42 73,60 60,78 47,60; 60,45 70,60 60,75 50,60" dur="1.5s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- Energy lines -->
+  <g stroke="#00ff41" stroke-width="1" stroke-opacity="0.5" filter="url(#iconGlow)">
+    <line x1="60" y1="45" x2="60" y2="20">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="1s" repeatCount="indefinite"/>
+    </line>
+    <line x1="60" y1="75" x2="60" y2="100">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="1s" repeatCount="indefinite" begin="0.5s"/>
+    </line>
+    <line x1="45" y1="60" x2="20" y2="60">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="1s" repeatCount="indefinite" begin="0.25s"/>
+    </line>
+    <line x1="75" y1="60" x2="100" y2="60">
+      <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="1s" repeatCount="indefinite" begin="0.75s"/>
+    </line>
+  </g>
+
+  <!-- Corner particles -->
+  <g fill="#00ff41">
+    <circle cx="20" cy="45" r="2" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="2;4;2" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="100" cy="45" r="2" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+      <animate attributeName="r" values="2;4;2" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+    </circle>
+    <circle cx="60" cy="20" r="2" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite" begin="0.25s"/>
+      <animate attributeName="r" values="2;4;2" dur="2s" repeatCount="indefinite" begin="0.25s"/>
+    </circle>
+    <circle cx="60" cy="100" r="2" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite" begin="0.75s"/>
+      <animate attributeName="r" values="2;4;2" dur="2s" repeatCount="indefinite" begin="0.75s"/>
+    </circle>
+  </g>
+</svg>

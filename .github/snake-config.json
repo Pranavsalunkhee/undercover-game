@@ -1,0 +1,26 @@
+{
+  "snake": {
+    "head": {
+      "color": "#00ff41"
+    },
+    "body": {
+      "color": "#00ff41"
+    },
+    "tail": {
+      "color": "#00cc33"
+    }
+  },
+  "food": {
+    "color": "#88ff88"
+  },
+  "background": {
+    "color": "#000000"
+  },
+  "grid": {
+    "color": "#003311"
+  },
+  "contributions": {
+    "enabled": true,
+    "color": "#00ff41"
+  }
+}
